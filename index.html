@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dora Gaming</title>
+<style>
+body {
+  background: #100b12;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.panel {
+  background: #211321;
+  border: 2px solid #a52d50;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 40px;
+  box-shadow: 0 0 20px #8d2048;
+}
+h1 { color: #e34b78; }
+button {
+  background: #a52d50;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 8px;
+  width: 85%;
+  font-size: 16px;
+}
+body {
+  background: #100b12;
+}
+
+/* Yahan neeche paste karo */
+#floatingButton {
+  position: fixed;
+  right: 15px;
+  bottom: 35px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4a0018, #c00035);
+  color: white;
+  border: 2px solid #ff315f;
+  box-shadow: 0 0 12px #ff174f, 0 0 25px #8000ff;
+  font-weight: bold;
+  z-index: 999;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 8px #ff174f; }
+  to { box-shadow: 0 0 25px #ff174f, 0 0 30px #8000ff; }
+}
+  </style>
+</head>
+<body>
+
+<div class="panel">
+<h1>DORA</h1>
+<h3>KI KALI SHAKTIYAN</h3>
+<p>GAMING CONTROL PANEL</p>
+
+  <button onclick="openDoraPanel()">
+START
+  </button>
+
+<div id="controlPanel" style="display:none;">
+<h2>DORA CONTROL PANEL</h2>
+<p>Dora System Ready!</p>
+<button onclick="closeDoraPanel()">CLOSE</button>
+</div>
+  
+<p>Dark Red •Edition</p>
+</div>
+
+  <script>
+function openDoraPanel() {
+  document.getElementById("controlPanel").style.display = "block";
+  document.getElementById("royalInfo").style.display = "block";
+}
+
+function closeDoraPanel() {
+document.getElementById("controlPanel").style.display = "none";
+}
+  </script>
+
+ <button id="floatingButton"
+onclick="openDoraPanel()">
+👑DORA
+</button>
+<script>
+const btn = document.getElementById("floatingButton");
+
+let moving = false;
+let startX, startY;
+
+btn.addEventListener("touchstart", function(e) {
+  moving = true;
+  startX = e.touches[0].clientX - btn.offsetLeft;
+  startY = e.touches[0].clientY - btn.offsetTop;
+});
+
+document.addEventListener("touchmove", function(e) {
+  if (!moving) return;
+
+  btn.style.left = (e.touches[0].clientX - startX) + "px";
+  btn.style.top = (e.touches[0].clientY - startY) + "px";
+  btn.style.right = "auto";
+  btn.style.bottom = "auto";
+});
+
+document.addEventListener("touchend", function() {
+  moving = false;
+});
+  </script>
+<div id="royalInfo" style="
+display:none;
+background:#211321;
+color:white;
+border:2px solid #ff315f;
+border-radius:18px;
+padding:20px;
+margin-top:20px;
+">
+<h2 style="color:#ff315f;">👑 DORA ROYAL DASHBOARD</h2>
+<p>⚡ System: Active</p>
+<p>🎮 BGMI Companion</p>
+<p>🔥 Royal Mode: Ready</p>
+<p>Version: 1.0</p>
+<hr style="border-color:#ff315f;">
+
+<h2 style="color:#ff315f;">👑 DORA MASTER TOOLS</h2>
+
+<button onclick="alert('ESP Radar Demo Active')">
+👁️ ESP RADAR
+</button>
+
+<button onclick="alert('Wall Vision Demo Active')">
+🧱 WALL VISION
+</button>
+
+<button onclick="alert('Aim Simulator Demo Active')">
+🎯 AIM SIMULATOR
+</button>
+
+<button onclick="alert('Vehicle Location Demo Active')">
+🚗 VEHICLE LOCATION
+</button>
+
+<button onclick="alert('Player Location Demo Active')">
+📍 PLAYER LOCATION
+</button>
+
+<button onclick="alert('Loot Finder Demo Active')">
+📦 LOOT FINDER
+</button>
+
+<button onclick="alert('Weapon Info Demo Active')">
+🔫 WEAPON INFO
+</button>
+
+<button onclick="alert('Protection Status Demo')">
+🛡️ PROTECTION STATUS
+</button>
+
+<button onclick="alert('Custom Settings Demo')">
+⚙️ CUSTOM SETTINGS
+</button>
+
+<button onclick="alert('Master Control Demo')">
+👑 MASTER CONTROL
+</button>
+</div>
+<div style="
+background:#160014;
+color:#fff;
+border:1px solid #ff315f;
+border-radius:15px;
+padding:15px;
+margin:15px;
+text-align:center;
+">
+<h3 style="color:#ff315f;">⚡ LIVE SYSTEM STATUS</h3>
+<p id="doraTime">Time: Loading...</p>
+<p id="doraDate">Date: Loading...</p>
+</div>
+
+<script>
+function updateDoraClock() {
+  const now = new Date();
+  document.getElementById("doraTime").textContent =
+    "Time: " + now.toLocaleTimeString();
+  document.getElementById("doraDate").textContent =
+    "Date: " + now.toLocaleDateString();
+}
+updateDoraClock();
+setInterval(updateDoraClock, 1000);
+</script>
+
+<div style="
+background:#160014;
+color:white;
+border:1px solid #ff315f;
+border-radius:15px;
+padding:15px;
+margin:15px;
+text-align:center;
+">
+<h3 style="color:#ff315f;">🔋 BATTERY STATUS</h3>
+<p id="batteryLevel">Battery: Checking...</p>
+</div>
+
+<script>
+if (navigator.getBattery) {
+  navigator.getBattery().then(function(battery) {
+    function updateBattery() {
+      document.getElementById("batteryLevel").textContent =
+        "Battery: " + Math.round(battery.level * 100) + "%";
+    }
+    updateBattery();
+    battery.addEventListener("levelchange", updateBattery);
+  });
+} else {
+  document.getElementById("batteryLevel").textContent =
+    "Battery info not supported";
+}
+</script>
+  
+</body>
+</html>
